@@ -575,5 +575,16 @@ void CGLRenderer::DrawEarth(double R, int tes)
 }
 
 
+void CGLRenderer::SetMetalicMaterial()
+{
+	float difuzna[] = { 0.0f, 0.0f, 0.5f, 1.0f };			// tamno plava difuziona komponenta
+	float ambijentalna[] = { 0.0f, 0.0f, 0.2f, 1.0f };		// ambijentalna je malo tamnija od difuzne
+	float spekularna[] = { 1.0f, 1.0f, 1.0f, 1.0f };		// beli odsjaj
+	float sjaj = 128.0f;									// visoki sjaj
 
+	glMaterialfv(GL_FRONT, GL_DIFFUSE, difuzna);
+	glMaterialfv(GL_FRONT, GL_AMBIENT, ambijentalna);
+	glMaterialfv(GL_FRONT, GL_SPECULAR, spekularna);
+	glMaterialf(GL_FRONT, GL_SHININESS, sjaj);
+}
 
